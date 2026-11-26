@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCraft Studio — Web3 Launch Trailers & x402 Agent APIs</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0f1624;
+      --border: #1e2d47;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --emerald: #34d399;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(52,211,153,.14); color: var(--emerald); border: 1px solid rgba(52,211,153,.35); }
+    h1 { font-size: clamp(28px, 4vw, 44px); margin: 14px 0 8px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 760px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-primary { background: var(--emerald); color: #04130d; }
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    h2 { font-size: 24px; margin: 44px 0 16px; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .price { font-size: 26px; font-weight: 800; color: var(--emerald); margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    video { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #000; margin-top: 10px; }
+    pre { background: #04070c; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 12.5px; color: #cbd5e1; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #64748b; margin-right: 6px; }
+    .status-dot.ok { background: var(--emerald); }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="pill">Crypto-Native Delivery • Zero-KYC USDC Settlement • 48h Turnaround</span>
+    <h1>NovaCraft Studio</h1>
+    <p class="lead">AI-cinematic Web3 Launch Trailers &amp; Hackathon Demo Videos (Veo 3.1 + Real Product Capture), plus pay-per-call Base Mainnet USDC x402 APIs for AI agents.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://t.me/z121245017" target="_blank" rel="noopener">Order via Telegram @z121245017</a>
+      <a class="btn btn-secondary" href="https://novacraft-x402-api-981337528602.us-central1.run.app" target="_blank" rel="noopener">Live x402 API Docs</a>
+      <a class="btn btn-secondary" href="https://github.com/z121245017-ai" target="_blank" rel="noopener">GitHub Portfolio</a>
+    </div>
+
+    <h2>1. Sample Reel (1080p / Veo 3.1 Audio + Visuals)</h2>
+    <div class="grid" id="reel-grid">
+      <div class="card">
+        <h3>CrossTape Desk — Fintech Command</h3>
+        <p class="muted">Real-time crypto &amp; tokenized-equity orderbook launch teaser.</p>
+        <video controls preload="metadata" playsinline src="./media/crosstape_scene1.mp4"></video>
+      </div>
+      <div class="card">
+        <h3>CrossTape Desk — Risk Guardrails</h3>
+        <p class="muted">3D trading UI &amp; 4-gate deterministic verification visualization.</p>
+        <video controls preload="metadata" playsinline src="./media/crosstape_scene2.mp4"></video>
+      </div>
+      <div class="card">
+        <h3>CrossTape Desk — Brand Lockup</h3>
+        <p class="muted">Clean institutional outro with synchronized studio sound.</p>
+        <video controls preload="metadata" playsinline src="./media/crosstape_scene4.mp4"></video>
+      </div>
+    </div>
+
+    <h2>2. Launch Video Packages (Base / Ethereum USDC)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="price">$79 USDC</div>
+        <h3>30s Launch Teaser (48h)</h3>
+        <p class="muted">4 custom 16:9 Veo 3.1 scenes, custom audio score, crisp caption pacing, ready for X / YouTube / DoraHacks / AKINDO.</p>
+      </div>
+      <div class="card">
+        <div class="price">$199 USDC</div>
+        <h3>45s Full Trailer + README GIF (72h)</h3>
+        <p class="muted">6 bespoke storyboarded scenes, real live product UI capture, voiceover captions, MP4 + lightweight GitHub README GIF.</p>
+      </div>
+    </div>
+
+    <h2>3. Live x402 Base Mainnet USDC Endpoints</h2>
+    <div class="card">
+      <p><span class="status-dot" id="x402-dot"></span><strong id="x402-status">Checking live Cloud Run endpoint...</strong></p>
+      <p class="muted">Pay-per-call via PayAI Facilitator (<code>eip155:8453</code> Base USDC) to <code>0x445F7447532d3e9300194E289C7C023A5f3CFc9E</code> — no API key required.</p>
+      <ul>
+        <li><code>POST /api/v1/solidity-triage</code> — <strong>$0.05 USDC</strong> (Solidity static security triage + Vertex AI Gemini remediation plan)</li>
+        <li><code>POST /api/v1/token-risk-brief</code> — <strong>$0.02 USDC</strong> (Live DexScreener liquidity + GoPlus honeypot/tax brief)</li>
+        <li><code>POST /api/v1/video-storyboard</code> — <strong>$0.03 USDC</strong> (4-scene Veo 3 / Flow launch storyboard &amp; music score)</li>
+      </ul>
+      <pre>curl -i -X POST https://novacraft-x402-api-981337528602.us-central1.run.app/api/v1/token-risk-brief \
+  -H "Content-Type: application/json" \
+  -d '{"chain":"base","address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}'</pre>
+    </div>
+
+    <footer>
+      Direct USDC Settlement (Base / Ethereum): <code>0x445F7447532d3e9300194E289C7C023A5f3CFc9E</code> · Contact: Telegram <code>@z121245017</code>
+    </footer>
+  </div>
+
+  <script>
+    fetch("https://novacraft-x402-api-981337528602.us-central1.run.app/health")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d && d.ok) {
+          document.getElementById("x402-dot").classList.add("ok");
+          document.getElementById("x402-status").textContent =
+            "ONLINE (" + d.network + " • Gemini: " + d.geminiMode + ")";
+        }
+      })
+      .catch(() => {
+        document.getElementById("x402-status").textContent =
+          "Endpoint deployed at novacraft-x402-api-981337528602.us-central1.run.app";
+      });
+  </script>
+</body>
+</html>
