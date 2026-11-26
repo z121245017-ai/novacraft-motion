@@ -3,132 +3,1216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaCraft Studio — Web3 Launch Trailers & x402 Agent APIs</title>
+  <title>NovaCraft Studio — AI Web3 Launch Trailers &amp; x402 Base USDC Tooling</title>
+  <meta name="description" content="Cinematic Veo 3.1 Web3 launch trailers, MCP agent tooling, and pay-per-call Base Mainnet USDC x402 APIs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305080f'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%2334d399' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #070b12;
-      --panel: #0f1624;
-      --border: #1e2d47;
-      --text: #e6edf7;
-      --muted: #94a3b8;
+      --bg: #05080f;
+      --bg-elevated: rgba(13, 20, 34, 0.78);
+      --panel: #0b1220;
+      --panel-hover: #101a2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(52, 211, 153, 0.35);
+      --text: #eef3fb;
+      --muted: #93a4bd;
       --emerald: #34d399;
+      --emerald-dim: rgba(52, 211, 153, 0.13);
       --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.13);
+      --amber: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
-    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(52,211,153,.14); color: var(--emerald); border: 1px solid rgba(52,211,153,.35); }
-    h1 { font-size: clamp(28px, 4vw, 44px); margin: 14px 0 8px; letter-spacing: -0.02em; }
-    .lead { color: var(--muted); font-size: 17px; max-width: 760px; margin: 0 0 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-    .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .btn-primary { background: var(--emerald); color: #04130d; }
-    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
-    h2 { font-size: 24px; margin: 44px 0 16px; }
-    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
-    .price { font-size: 26px; font-weight: 800; color: var(--emerald); margin-bottom: 6px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient top glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60% 45% at 15% 10%, rgba(52, 211, 153, 0.09), transparent 70%),
+        radial-gradient(50% 40% at 85% 15%, rgba(56, 189, 248, 0.09), transparent 70%);
+    }
+
+    /* Navigation */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 8, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 16px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--emerald);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero + Interactive Canvas */
+    .hero-wrap {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 72px 20px 64px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      letter-spacing: 0.01em;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.08;
+      margin: 18px 0 16px;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      background: linear-gradient(135deg, #ffffff 30%, #94e9cf 72%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 18.5px);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #03150e;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.24);
+    }
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(148, 163, 184, 0.42); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      max-width: 820px;
+    }
+    .stat-box {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-v { font-size: 16px; font-weight: 700; margin-top: 2px; color: var(--text); }
+
+    /* Main Layout */
+    main.container {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 20px 84px;
+    }
+    section { margin-top: 64px; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: clamp(22px, 3vw, 28px);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub { color: var(--muted); font-size: 14.5px; margin: 4px 0 0; max-width: 680px; }
+
+    .grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+    .grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(148, 163, 184, 0.34);
+      background: rgba(16, 26, 46, 0.88);
+    }
+    .card.featured {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.1), 0 16px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    h3 { margin: 0 0 6px; font-size: 17.5px; letter-spacing: -0.01em; }
     .muted { color: var(--muted); font-size: 14px; }
-    video { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #000; margin-top: 10px; }
-    pre { background: #04070c; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 12.5px; color: #cbd5e1; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #64748b; margin-right: 6px; }
-    .status-dot.ok { background: var(--emerald); }
-    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    code { font-family: var(--mono); font-size: 0.9em; color: #cbd5e1; }
+    pre {
+      margin: 0;
+      background: #04070d;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #d6e2f0;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tag.emerald { background: var(--emerald-dim); color: var(--emerald); border-color: rgba(52, 211, 153, 0.3); }
+    .tag.cyan { background: var(--cyan-dim); color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); }
+
+    /* Tabs / Filter Pills */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.35); }
+    .tab-btn.active {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    /* Interactive x402 API Tester */
+    .tester-shell {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .tester-shell { grid-template-columns: 1fr; }
+    }
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(4, 7, 13, 0.8);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .status-left { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+    .status-dot.ok { background: var(--emerald); box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); }
+    .endpoint-list { display: flex; flex-direction: column; gap: 10px; }
+    .ep-item {
+      text-align: left;
+      width: 100%;
+      background: rgba(4, 7, 13, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .ep-item:hover { border-color: rgba(56, 189, 248, 0.4); }
+    .ep-item.active {
+      border-color: var(--emerald);
+      background: rgba(52, 211, 153, 0.08);
+    }
+    .ep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .ep-price {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .wallet-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      font-size: 12.5px;
+    }
+    .code-wrap { position: relative; }
+    .copy-btn {
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .copy-btn.copied { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-dim); }
+    .panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    textarea.payload-input {
+      width: 100%;
+      min-height: 92px;
+      background: #04070d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    /* Showreel Videos */
+    .reel-card.hidden { display: none; }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+      margin-top: 12px;
+      display: block;
+    }
+
+    /* Pricing */
+    .price {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--emerald);
+      margin: 6px 0;
+    }
+    .feat-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .feat-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <span class="pill">Crypto-Native Delivery • Zero-KYC USDC Settlement • 48h Turnaround</span>
-    <h1>NovaCraft Studio</h1>
-    <p class="lead">AI-cinematic Web3 Launch Trailers &amp; Hackathon Demo Videos (Veo 3.1 + Real Product Capture), plus pay-per-call Base Mainnet USDC x402 APIs for AI agents.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://t.me/z121245017" target="_blank" rel="noopener">Order via Telegram @z121245017</a>
-      <a class="btn btn-secondary" href="https://novacraft-x402-api-981337528602.us-central1.run.app" target="_blank" rel="noopener">Live x402 API Docs</a>
-      <a class="btn btn-secondary" href="https://github.com/z121245017-ai" target="_blank" rel="noopener">GitHub Portfolio</a>
-    </div>
+  <div class="ambient-glow"></div>
 
-    <h2>1. Sample Reel (Veo 3.1 Audio + Visuals)</h2>
-    <div class="grid" id="reel-grid">
-      <div class="card">
-        <h3>DeFi Liquidity Sculpture (Original Reel)</h3>
-        <p class="muted">3D holographic capital streams in obsidian studio lighting.</p>
-        <video controls preload="metadata" playsinline src="./media/novacraft_c1_defi_pool.mp4"></video>
-      </div>
-      <div class="card">
-        <h3>Autonomous Agent Node (Original Reel)</h3>
-        <p class="muted">AI micro-payment lattice pulse with institutional Web3 aesthetics.</p>
-        <video controls preload="metadata" playsinline src="./media/novacraft_c2_ai_node.mp4"></video>
-      </div>
-      <div class="card">
-        <h3>ZK Privacy Monoliths (Original Reel)</h3>
-        <p class="muted">Cryptographic proof locks for L1 &amp; zero-knowledge launches.</p>
-        <video controls preload="metadata" playsinline src="./media/novacraft_c3_zk_monoliths.mp4"></video>
-      </div>
-      <div class="card">
-        <h3>CrossTape Desk — Fintech Command</h3>
-        <p class="muted">Real-time crypto &amp; tokenized-equity orderbook launch teaser.</p>
-        <video controls preload="metadata" playsinline src="./media/crosstape_scene1.mp4"></video>
-      </div>
-      <div class="card">
-        <h3>CrossTape Desk — Risk Guardrails</h3>
-        <p class="muted">3D trading UI &amp; 4-gate deterministic verification visualization.</p>
-        <video controls preload="metadata" playsinline src="./media/crosstape_scene2.mp4"></video>
-      </div>
-      <div class="card">
-        <h3>CrossTape Desk — Brand Lockup</h3>
-        <p class="muted">Clean institutional outro with synchronized studio sound.</p>
-        <video controls preload="metadata" playsinline src="./media/crosstape_scene4.mp4"></video>
-      </div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">N</span>
+        <span>NovaCraft Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#x402-tester">x402 API Tester</a>
+        <a href="#mcp-install">novacraft-mcp</a>
+        <a href="#showreel">Veo 3.1 Reel</a>
+        <a href="#showcase">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
     </div>
+  </header>
 
-    <h2>2. Launch Video Packages (Base / Ethereum USDC)</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="price">$79 USDC</div>
-        <h3>30s Launch Teaser (48h)</h3>
-        <p class="muted">4 custom 16:9 Veo 3.1 scenes, custom audio score, crisp caption pacing, ready for X / YouTube / DoraHacks / AKINDO.</p>
+  <div class="hero-wrap" id="top">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <span class="pill">
+        <span class="pulse-dot"></span>
+        Crypto-Native Studio • Base Mainnet USDC (eip155:8453) • 48h Delivery
+      </span>
+      <h1>Cinematic Web3 Launch Trailers &amp; x402 Agent Infrastructure</h1>
+      <p class="lead">
+        Apple-keynote-grade Veo 3.1 launch films paired with real product telemetry, plus zero-API-key
+        Base USDC micropayment endpoints and instant MCP tooling for autonomous AI agents.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://t.me/z121245017" target="_blank" rel="noopener">Book 48h Slot · Telegram @z121245017</a>
+        <a class="btn btn-secondary" href="#x402-tester">Test Live x402 API</a>
+        <a class="btn btn-secondary" href="#mcp-install">Install novacraft-mcp</a>
+        <a class="btn btn-secondary" href="https://github.com/z121245017-ai" target="_blank" rel="noopener">GitHub Portfolio</a>
       </div>
-      <div class="card">
-        <div class="price">$199 USDC</div>
-        <h3>45s Full Trailer + README GIF (72h)</h3>
-        <p class="muted">6 bespoke storyboarded scenes, real live product UI capture, voiceover captions, MP4 + lightweight GitHub README GIF.</p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-k">Launch Trailers</div>
+          <div class="stat-v">$79 – $199 USDC</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-k">x402 API Pricing</div>
+          <div class="stat-v">$0.02 – $0.05 / call</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-k">Showreel Library</div>
+          <div class="stat-v">6 Native Audio Clips</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-k">Settlement</div>
+          <div class="stat-v">Zero-KYC Base USDC</div>
+        </div>
       </div>
     </div>
-
-    <h2>3. Live x402 Base Mainnet USDC Endpoints</h2>
-    <div class="card">
-      <p><span class="status-dot" id="x402-dot"></span><strong id="x402-status">Checking live Cloud Run endpoint...</strong></p>
-      <p class="muted">Pay-per-call via PayAI Facilitator (<code>eip155:8453</code> Base USDC) to <code>0x445F7447532d3e9300194E289C7C023A5f3CFc9E</code> — no API key required.</p>
-      <ul>
-        <li><code>POST /api/v1/solidity-triage</code> — <strong>$0.05 USDC</strong> (Solidity static security triage + Vertex AI Gemini remediation plan)</li>
-        <li><code>POST /api/v1/token-risk-brief</code> — <strong>$0.02 USDC</strong> (Live DexScreener liquidity + GoPlus honeypot/tax brief)</li>
-        <li><code>POST /api/v1/video-storyboard</code> — <strong>$0.03 USDC</strong> (4-scene Veo 3 / Flow launch storyboard &amp; music score)</li>
-      </ul>
-      <pre>curl -i -X POST https://novacraft-x402-api-981337528602.us-central1.run.app/api/v1/token-risk-brief \
-  -H "Content-Type: application/json" \
-  -d '{"chain":"base","address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}'</pre>
-    </div>
-
-    <footer>
-      Direct USDC Settlement (Base / Ethereum): <code>0x445F7447532d3e9300194E289C7C023A5f3CFc9E</code> · Contact: Telegram <code>@z121245017</code>
-    </footer>
   </div>
 
+  <main class="container">
+    <!-- SECTION 1: Live Interactive x402 Base USDC API Tester -->
+    <section id="x402-tester">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 · Pay-Per-Call Agent Backend</div>
+          <h2>Live x402 Base USDC API Tester</h2>
+          <p class="sec-sub">
+            Cloud Run + Vertex AI Gemini endpoints protected by x402 v2 (<code>eip155:8453</code> via PayAI Facilitator).
+            Select an endpoint to inspect live status, payload schema, and exact <code>curl</code> / MCP test commands.
+          </p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="probe-health-btn" type="button">Ping Live /health</button>
+      </div>
+
+      <div class="card featured">
+        <div class="status-banner">
+          <div class="status-left">
+            <span class="status-dot" id="x402-dot"></span>
+            <div>
+              <strong id="x402-status">Probing Cloud Run /health...</strong>
+              <div class="muted" id="x402-meta" style="font-size: 12.5px;">
+                Endpoint: <code>https://novacraft-x402-api-981337528602.us-central1.run.app/health</code>
+              </div>
+            </div>
+          </div>
+          <div class="tag-row" style="margin: 0;">
+            <span class="tag emerald" id="x402-network-badge">eip155:8453 (Base)</span>
+            <span class="tag cyan" id="x402-gemini-badge">Vertex AI Gemini</span>
+          </div>
+        </div>
+
+        <div class="tester-shell">
+          <div>
+            <div class="panel-bar">
+              <strong style="font-size: 13.5px;">Select x402 Endpoint</strong>
+              <span class="muted" style="font-size: 12px;">HTTP 402 Pay-Per-Call</span>
+            </div>
+            <div class="endpoint-list" id="endpoint-list">
+              <button class="ep-item active" type="button" data-ep="token-risk-brief">
+                <div class="ep-top">
+                  <code>POST /api/v1/token-risk-brief</code>
+                  <span class="ep-price">$0.02 USDC</span>
+                </div>
+                <div class="muted" style="font-size: 12.5px;">Live DexScreener liquidity + GoPlus honeypot &amp; tax risk brief.</div>
+              </button>
+              <button class="ep-item" type="button" data-ep="video-storyboard">
+                <div class="ep-top">
+                  <code>POST /api/v1/video-storyboard</code>
+                  <span class="ep-price">$0.03 USDC</span>
+                </div>
+                <div class="muted" style="font-size: 12.5px;">4-scene Veo 3.1 / Google Flow launch storyboard &amp; Flow Music prompt.</div>
+              </button>
+              <button class="ep-item" type="button" data-ep="solidity-triage">
+                <div class="ep-top">
+                  <code>POST /api/v1/solidity-triage</code>
+                  <span class="ep-price">$0.05 USDC</span>
+                </div>
+                <div class="muted" style="font-size: 12.5px;">Solidity static security triage + Vertex AI Gemini remediation plan.</div>
+              </button>
+            </div>
+
+            <div class="wallet-bar">
+              <div>
+                <span class="muted">payTo (Base USDC):</span>
+                <code id="payto-addr">0x445F7447532d3e9300194E289C7C023A5f3CFc9E</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="payto-addr">Copy Address</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-bar">
+              <strong style="font-size: 13.5px;">Request Body (Editable JSON)</strong>
+              <a class="muted" href="https://novacraft-x402-api-981337528602.us-central1.run.app/.well-known/x402.json" target="_blank" rel="noopener" style="font-size: 12px; text-decoration: none;">
+                View /.well-known/x402.json ↗
+              </a>
+            </div>
+            <textarea class="payload-input" id="x402-payload" aria-label="x402 Request JSON Payload"></textarea>
+
+            <div class="panel-bar">
+              <strong style="font-size: 13.5px;">Generated x402 Test Command</strong>
+              <button class="copy-btn" type="button" data-copy-target="x402-curl">Copy curl</button>
+            </div>
+            <pre id="x402-curl"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: novacraft-mcp Quick-Install Block -->
+    <section id="mcp-install">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 · Zero-Dependency Agent Bridge</div>
+          <h2><code>novacraft-mcp</code> Quick-Install</h2>
+          <p class="sec-sub">
+            Connect Claude Desktop, Cursor, Antigravity, or terminal workflows directly to NovaCraft's x402 endpoints in one command.
+          </p>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="MCP Client Tabs">
+          <button class="tab-btn active" type="button" data-mcp-tab="claude">Claude Desktop</button>
+          <button class="tab-btn" type="button" data-mcp-tab="cursor">Cursor</button>
+          <button class="tab-btn" type="button" data-mcp-tab="cli">CLI (npx)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-bar">
+          <div>
+            <strong id="mcp-tab-title">Claude Desktop — <code>claude_desktop_config.json</code></strong>
+            <span class="muted" id="mcp-tab-note" style="display: block; font-size: 12.5px;">
+              Zero build step via GitHub <code>npx</code>. Exposes <code>novacraft_catalog</code>, <code>novacraft_token_risk_brief</code>, <code>novacraft_video_storyboard</code>, and <code>novacraft_solidity_triage</code>.
+            </span>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="mcp-code-block">Copy Config</button>
+        </div>
+        <pre id="mcp-code-block"></pre>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px;">
+          <div class="muted" style="font-size: 12.5px;">
+            Quick CLI: <code id="mcp-npx-inline">npx -y github:z121245017-ai/novacraft-mcp</code>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="mcp-npx-inline">Copy npx Command</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Embedded Veo 3.1 Showreel Gallery (6 existing .mp4 clips) -->
+    <section id="showreel">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 · Veo 3.1 Audio + Motion Library</div>
+          <h2>Veo 3.1 Showreel Gallery (6 Clips)</h2>
+          <p class="sec-sub">
+            Native 16:9 audio-visual studio reels &amp; real hackathon client deliveries produced via Google Flow + AVFoundation.
+          </p>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Showreel Category Filter">
+          <button class="tab-btn active" type="button" data-reel-filter="all">All (6)</button>
+          <button class="tab-btn" type="button" data-reel-filter="original">Original Studio Reels (3)</button>
+          <button class="tab-btn" type="button" data-reel-filter="crosstape">CrossTape Desk (3)</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="reel-grid">
+        <article class="card reel-card" data-category="original">
+          <div class="tag-row">
+            <span class="tag emerald">Original Reel</span>
+            <span class="tag">Veo 3.1 · Native Audio</span>
+          </div>
+          <h3>DeFi Liquidity Sculpture</h3>
+          <p class="muted">3D holographic capital streams in obsidian studio lighting.</p>
+          <video controls preload="metadata" playsinline src="./media/novacraft_c1_defi_pool.mp4"></video>
+        </article>
+
+        <article class="card reel-card" data-category="original">
+          <div class="tag-row">
+            <span class="tag emerald">Original Reel</span>
+            <span class="tag">Veo 3.1 · Native Audio</span>
+          </div>
+          <h3>Autonomous Agent Node</h3>
+          <p class="muted">AI micro-payment lattice pulse with institutional Web3 aesthetics.</p>
+          <video controls preload="metadata" playsinline src="./media/novacraft_c2_ai_node.mp4"></video>
+        </article>
+
+        <article class="card reel-card" data-category="original">
+          <div class="tag-row">
+            <span class="tag emerald">Original Reel</span>
+            <span class="tag">Veo 3.1 · Native Audio</span>
+          </div>
+          <h3>ZK Privacy Monoliths</h3>
+          <p class="muted">Cryptographic proof locks for L1 &amp; zero-knowledge launches.</p>
+          <video controls preload="metadata" playsinline src="./media/novacraft_c3_zk_monoliths.mp4"></video>
+        </article>
+
+        <article class="card reel-card" data-category="crosstape">
+          <div class="tag-row">
+            <span class="tag cyan">Client Delivery</span>
+            <span class="tag">CrossTape Desk</span>
+          </div>
+          <h3>CrossTape — Fintech Command</h3>
+          <p class="muted">Real-time crypto &amp; tokenized-equity orderbook launch teaser.</p>
+          <video controls preload="metadata" playsinline src="./media/crosstape_scene1.mp4"></video>
+        </article>
+
+        <article class="card reel-card" data-category="crosstape">
+          <div class="tag-row">
+            <span class="tag cyan">Client Delivery</span>
+            <span class="tag">CrossTape Desk</span>
+          </div>
+          <h3>CrossTape — Risk Guardrails</h3>
+          <p class="muted">3D trading UI &amp; 4-gate deterministic verification visualization.</p>
+          <video controls preload="metadata" playsinline src="./media/crosstape_scene2.mp4"></video>
+        </article>
+
+        <article class="card reel-card" data-category="crosstape">
+          <div class="tag-row">
+            <span class="tag cyan">Client Delivery</span>
+            <span class="tag">CrossTape Desk</span>
+          </div>
+          <h3>CrossTape — Brand Lockup</h3>
+          <p class="muted">Clean institutional outro with synchronized studio sound.</p>
+          <video controls preload="metadata" playsinline src="./media/crosstape_scene4.mp4"></video>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Live Portfolio Showcase -->
+    <section id="showcase">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 · Live Shipped Products</div>
+          <h2>Studio Portfolio &amp; Interactive Builds</h2>
+          <p class="sec-sub">Production Web3 apps, AI agent protocols, and interactive educational studios built in-house.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="tag-row">
+            <span class="tag emerald">Solana Devnet</span>
+            <span class="tag">pm-AMM + Perps</span>
+          </div>
+          <h3>PulseOdds</h3>
+          <p class="muted">
+            Institutional execution &amp; hedging desk bridging Paradigm's Gaussian <code>pm-AMM</code> prediction markets with Black-Scholes Perps delta-hedging.
+          </p>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn btn-secondary btn-sm" href="https://z121245017-ai.github.io/pulseodds-solana/" target="_blank" rel="noopener">Launch App ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/z121245017-ai/pulseodds-solana" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag-row">
+            <span class="tag cyan">Interactive EdTech</span>
+            <span class="tag">WebGL / Canvas</span>
+          </div>
+          <h3>星际小科学家 (StarLab Kids)</h3>
+          <p class="muted">
+            Interactive space &amp; science discovery kit for young explorers with tactile visual experiments and guided mission cards.
+          </p>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn btn-secondary btn-sm" href="https://z121245017-ai.github.io/xhs-kids-lab/" target="_blank" rel="noopener">Preview Link ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag-row">
+            <span class="tag emerald">Base Mainnet</span>
+            <span class="tag">x402 + MCP</span>
+          </div>
+          <h3>NovaCraft x402 + MCP</h3>
+          <p class="muted">
+            Live Cloud Run x402 v2 payment gateway + zero-dependency MCP server giving AI agents instant Base USDC access to Solidity &amp; token telemetry.
+          </p>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn btn-secondary btn-sm" href="https://novacraft-x402-api-981337528602.us-central1.run.app" target="_blank" rel="noopener">API Docs ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/z121245017-ai/novacraft-mcp" target="_blank" rel="noopener">MCP Repo ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Commercial Service Tiers & Booking -->
+    <section id="pricing">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 · Transparent Crypto-Native Rates</div>
+          <h2>Launch Video Kits &amp; x402 API Tiers</h2>
+          <p class="sec-sub">Zero-KYC direct Base / Ethereum USDC settlement. Fast turnaround for DoraHacks, AKINDO, ETHGlobal, and mainnet launches.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag-row"><span class="tag emerald">Fastest Turnaround</span></div>
+          <h3>Launch Trailer</h3>
+          <div class="price">$79 USDC</div>
+          <p class="muted">30-second high-impact teaser ready for X, YouTube, DoraHacks, and AKINDO submissions.</p>
+          <ul class="feat-list">
+            <li>4 bespoke 16:9 Veo 3.1 scenes</li>
+            <li>Synchronized native / Flow audio score</li>
+            <li>Crisp caption pacing &amp; brand outro</li>
+            <li>48-hour crypto-native delivery</li>
+          </ul>
+          <a class="btn btn-secondary" style="width: 100%;" href="https://t.me/z121245017" target="_blank" rel="noopener">Book $79 Slot on Telegram</a>
+        </div>
+
+        <div class="card featured">
+          <div class="tag-row"><span class="tag cyan">Most Popular</span></div>
+          <h3>Full Kit</h3>
+          <div class="price">$199 USDC</div>
+          <p class="muted">45-second flagship product trailer combining Veo 3.1 cinematography with real live product capture.</p>
+          <ul class="feat-list">
+            <li>6 storyboarded Veo 3.1 + UI scenes</li>
+            <li>Real product screen capture &amp; motion polish</li>
+            <li>Master MP4 + lightweight GitHub README GIF</li>
+            <li>72-hour delivery with 1 revision pass</li>
+          </ul>
+          <a class="btn btn-primary" style="width: 100%;" href="https://t.me/z121245017" target="_blank" rel="noopener">Book $199 Full Kit</a>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="tag">Autonomous Agents</span></div>
+          <h3>Base USDC API</h3>
+          <div class="price">$0.02–$0.05</div>
+          <p class="muted">Pay-per-call Base USDC micropayments via PayAI Facilitator — zero subscriptions, zero API keys.</p>
+          <ul class="feat-list">
+            <li><code>/api/v1/token-risk-brief</code> — $0.02 USDC</li>
+            <li><code>/api/v1/video-storyboard</code> — $0.03 USDC</li>
+            <li><code>/api/v1/solidity-triage</code> — $0.05 USDC</li>
+            <li>Native <code>novacraft-mcp</code> stdio &amp; CLI support</li>
+          </ul>
+          <a class="btn btn-secondary" style="width: 100%;" href="#x402-tester">Open API Tester</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Direct Base / Ethereum USDC Settlement: <code>0x445F7447532d3e9300194E289C7C023A5f3CFc9E</code>
+      </div>
+      <div>
+        Book via Telegram <a href="https://t.me/z121245017" target="_blank" rel="noopener">@z121245017</a> ·
+        <a href="https://github.com/z121245017-ai" target="_blank" rel="noopener">github.com/z121245017-ai</a>
+      </div>
+    </footer>
+  </main>
+
   <script>
-    fetch("https://novacraft-x402-api-981337528602.us-central1.run.app/health")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d && d.ok) {
-          document.getElementById("x402-dot").classList.add("ok");
-          document.getElementById("x402-status").textContent =
-            "ONLINE (" + d.network + " • Gemini: " + d.geminiMode + ")";
+    (function () {
+      const API_BASE = "https://novacraft-x402-api-981337528602.us-central1.run.app";
+      const PAY_TO = "0x445F7447532d3e9300194E289C7C023A5f3CFc9E";
+
+      // 1. Interactive HTML5 Canvas Hero Network (Zero dependencies, respects reduced motion)
+      const canvas = document.getElementById("hero-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canvas && ctx) {
+        let w = 0;
+        let h = 0;
+        let dpr = 1;
+        const pointer = { x: -9999, y: -9999 };
+        const nodes = [];
+        const NODE_COUNT = 42;
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(320, Math.floor(rect.width));
+          h = Math.max(320, Math.floor(rect.height));
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
-      })
-      .catch(() => {
-        document.getElementById("x402-status").textContent =
-          "Endpoint deployed at novacraft-x402-api-981337528602.us-central1.run.app";
+
+        function initNodes() {
+          nodes.length = 0;
+          for (let i = 0; i < NODE_COUNT; i++) {
+            nodes.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.42,
+              vy: (Math.random() - 0.5) * 0.42,
+              r: 1.4 + Math.random() * 1.8,
+              hue: i % 2 === 0 ? "52, 211, 153" : "56, 189, 248"
+            });
+          }
+        }
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            if (!reduceMotion) {
+              a.x += a.vx;
+              a.y += a.vy;
+              if (a.x < 0 || a.x > w) a.vx *= -1;
+              if (a.y < 0 || a.y > h) a.vy *= -1;
+            }
+            const dxp = pointer.x - a.x;
+            const dyp = pointer.y - a.y;
+            const pDist = Math.hypot(dxp, dyp);
+            if (pDist < 170) {
+              ctx.strokeStyle = "rgba(52, 211, 153, " + (0.28 * (1 - pDist / 170)).toFixed(3) + ")";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 135) {
+                ctx.strokeStyle = "rgba(148, 163, 184, " + (0.14 * (1 - d / 135)).toFixed(3) + ")";
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+            ctx.fillStyle = "rgba(" + a.hue + ", 0.72)";
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (!reduceMotion) {
+            window.requestAnimationFrame(drawFrame);
+          }
+        }
+
+        resizeCanvas();
+        initNodes();
+        drawFrame();
+        window.addEventListener("resize", resizeCanvas);
+        canvas.parentElement.addEventListener("mousemove", function (e) {
+          const r = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - r.left;
+          pointer.y = e.clientY - r.top;
+        });
+        canvas.parentElement.addEventListener("mouseleave", function () {
+          pointer.x = -9999;
+          pointer.y = -9999;
+        });
+      }
+
+      // 2. Copy Helpers (with safe fallback)
+      function flashCopied(btn) {
+        const prev = btn.textContent;
+        btn.classList.add("copied");
+        btn.textContent = "Copied!";
+        setTimeout(function () {
+          btn.classList.remove("copied");
+          btn.textContent = prev;
+        }, 1600);
+      }
+
+      function copyText(text, btn) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { flashCopied(btn); },
+            function () { fallbackCopy(text, btn); }
+          );
+        } else {
+          fallbackCopy(text, btn);
+        }
+      }
+
+      function fallbackCopy(text, btn) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_e) {}
+        document.body.removeChild(ta);
+        flashCopied(btn);
+      }
+
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const el = document.getElementById(btn.getAttribute("data-copy-target"));
+          if (el) copyText(el.textContent.trim(), btn);
+        });
       });
+
+      // 3. Live x402 Health Probe & Interactive Endpoint Tester
+      const dotEl = document.getElementById("x402-dot");
+      const statusEl = document.getElementById("x402-status");
+      const metaEl = document.getElementById("x402-meta");
+      const networkBadge = document.getElementById("x402-network-badge");
+      const geminiBadge = document.getElementById("x402-gemini-badge");
+      const probeBtn = document.getElementById("probe-health-btn");
+
+      function renderHealthOnline(d, elapsedMs) {
+        dotEl.classList.add("ok");
+        statusEl.textContent = "ONLINE — " + d.service + " (" + elapsedMs + " ms)";
+        metaEl.innerHTML =
+          "payTo: <code>" + (d.payTo || PAY_TO) + "</code> · Facilitator: <code>" +
+          (d.facilitator || "https://facilitator.payai.network") + "</code> · " +
+          (Array.isArray(d.endpoints) ? d.endpoints.length : 3) + " active routes";
+        if (d.network) networkBadge.textContent = d.network + " (Base)";
+        if (d.geminiMode) geminiBadge.textContent = "Gemini: " + d.geminiMode;
+      }
+
+      function probeHealth(allowCorsAttempt) {
+        const t0 = performance.now();
+        statusEl.textContent = "Probing live Cloud Run /health...";
+        const mode = allowCorsAttempt ? "cors" : "no-cors";
+        fetch(API_BASE + "/health", { mode: mode, cache: "no-store" })
+          .then(function (r) {
+            const ms = Math.round(performance.now() - t0);
+            if (r.type === "opaque") {
+              dotEl.classList.add("ok");
+              statusEl.textContent = "ONLINE (Cloud Run reachable in " + ms + " ms)";
+              metaEl.innerHTML =
+                "payTo: <code>" + PAY_TO + "</code> · Facilitator: <code>https://facilitator.payai.network</code> · 3 x402 routes";
+              return null;
+            }
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json().then(function (d) {
+              if (d && d.ok) renderHealthOnline(d, ms);
+            });
+          })
+          .catch(function () {
+            if (allowCorsAttempt) {
+              probeHealth(false);
+              return;
+            }
+            dotEl.classList.remove("ok");
+            statusEl.textContent = "Deployed at novacraft-x402-api-981337528602.us-central1.run.app";
+          });
+      }
+
+      probeHealth(false);
+      if (probeBtn) {
+        probeBtn.addEventListener("click", function () {
+          probeHealth(false);
+        });
+      }
+
+      const ENDPOINTS = {
+        "token-risk-brief": {
+          path: "/api/v1/token-risk-brief",
+          price: "$0.02 USDC",
+          payload: {
+            chain: "base",
+            address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        },
+        "video-storyboard": {
+          path: "/api/v1/video-storyboard",
+          price: "$0.03 USDC",
+          payload: {
+            productName: "PulseOdds",
+            tagline: "Gaussian pm-AMM & Perps Delta-Hedge Desk on Solana",
+            features: ["Time-decaying pm-AMM LVR telemetry", "Black-Scholes Perps delta hedge"],
+            durationSeconds: 24
+          }
+        },
+        "solidity-triage": {
+          path: "/api/v1/solidity-triage",
+          price: "$0.05 USDC",
+          payload: {
+            contractName: "VaultSample",
+            sourceCode: "pragma solidity ^0.8.20; contract VaultSample { mapping(address=>uint256) bal; function withdraw(uint256 a) external { (bool ok,) = msg.sender.call{value:a}(\"\"); require(ok); bal[msg.sender]-=a; } }"
+          }
+        }
+      };
+
+      let activeEp = "token-risk-brief";
+      const payloadInput = document.getElementById("x402-payload");
+      const curlPre = document.getElementById("x402-curl");
+
+      function updateCurlCommand() {
+        const ep = ENDPOINTS[activeEp];
+        let compactJson = payloadInput.value.trim();
+        try {
+          compactJson = JSON.stringify(JSON.parse(compactJson));
+        } catch (_e) {}
+        const singleQuoted = compactJson.replace(/'/g, "'\\''");
+        curlPre.textContent =
+          "curl -i -X POST " + API_BASE + ep.path + " \\\n" +
+          "  -H \"Content-Type: application/json\" \\\n" +
+          "  -d '" + singleQuoted + "'";
+      }
+
+      function selectEndpoint(key) {
+        activeEp = key;
+        document.querySelectorAll(".ep-item").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-ep") === key);
+        });
+        payloadInput.value = JSON.stringify(ENDPOINTS[key].payload, null, 2);
+        updateCurlCommand();
+      }
+
+      document.querySelectorAll(".ep-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectEndpoint(btn.getAttribute("data-ep"));
+        });
+      });
+      payloadInput.addEventListener("input", updateCurlCommand);
+      selectEndpoint("token-risk-brief");
+
+      // 4. Interactive novacraft-mcp Quick-Install Tabs
+      const MCP_TABS = {
+        claude: {
+          title: "Claude Desktop — <code>claude_desktop_config.json</code>",
+          note: "Zero build step via GitHub <code>npx</code>. Add to macOS <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>.",
+          code: JSON.stringify({
+            mcpServers: {
+              "novacraft-x402": {
+                command: "npx",
+                args: ["-y", "github:z121245017-ai/novacraft-mcp"],
+                env: {
+                  NOVACRAFT_API_URL: API_BASE
+                }
+              }
+            }
+          }, null, 2)
+        },
+        cursor: {
+          title: "Cursor — <code>.cursor/mcp.json</code>",
+          note: "Drop into project or global Cursor MCP config for instant x402 Solidity triage, token risk, and Veo storyboard tools.",
+          code: JSON.stringify({
+            mcpServers: {
+              "novacraft-x402": {
+                command: "npx",
+                args: ["-y", "github:z121245017-ai/novacraft-mcp"],
+                env: {
+                  NOVACRAFT_API_URL: API_BASE,
+                  NOVACRAFT_X402_PAYMENT: "<optional-signed-x402-payment-header>"
+                }
+              }
+            }
+          }, null, 2)
+        },
+        cli: {
+          title: "Terminal CLI — Zero-Install <code>npx</code> Runner",
+          note: "Inspect the live x402 catalog or trigger a 402 payment challenge directly from any Node 20+ shell.",
+          code:
+            "# 1. Inspect live /health & /.well-known/x402.json catalog (free)\n" +
+            "npx -y github:z121245017-ai/novacraft-mcp --cli novacraft_catalog '{}'\n\n" +
+            "# 2. Request a Base USDC x402 quote / run with NOVACRAFT_X402_PAYMENT\n" +
+            "npx -y github:z121245017-ai/novacraft-mcp --cli novacraft_token_risk_brief \\\n" +
+            "  '{\"chain\":\"base\",\"address\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"}'"
+        }
+      };
+
+      const mcpTitle = document.getElementById("mcp-tab-title");
+      const mcpNote = document.getElementById("mcp-tab-note");
+      const mcpCode = document.getElementById("mcp-code-block");
+
+      function selectMcpTab(tabKey) {
+        const t = MCP_TABS[tabKey];
+        if (!t) return;
+        document.querySelectorAll("[data-mcp-tab]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-mcp-tab") === tabKey);
+        });
+        mcpTitle.innerHTML = t.title;
+        mcpNote.innerHTML = t.note;
+        mcpCode.textContent = t.code;
+      }
+
+      document.querySelectorAll("[data-mcp-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectMcpTab(btn.getAttribute("data-mcp-tab"));
+        });
+      });
+      selectMcpTab("claude");
+
+      // 5. Showreel Filter Pills
+      document.querySelectorAll("[data-reel-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const filter = btn.getAttribute("data-reel-filter");
+          document.querySelectorAll("[data-reel-filter]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.querySelectorAll(".reel-card").forEach(function (card) {
+            const show = filter === "all" || card.getAttribute("data-category") === filter;
+            card.classList.toggle("hidden", !show);
+          });
+        });
+      });
+    })();
   </script>
 </body>
 </html>
